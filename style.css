@@ -55,20 +55,33 @@ main {
     min-height: 100vh; /* Ocupa toda a altura visível */
     display: grid; /* Usa grid para centralizar o conteúdo */
     justify-items: center; /* Centraliza horizontalmente */
-    align-items: start; /* Alinha no topo do container */
-    padding: 1.5rem 1.5rem 2rem; /* Espaço interno ao redor */
+    align-content: center; /* Centraliza o bloco verticalmente */
+    padding: 2rem 1.5rem; /* Espaço interno ao redor */
     text-align: center; /* Centraliza texto dentro */
     width: min(100%, 1100px); /* Conteúdo não fica esticado em telas muito largas */
     margin: 0 auto; /* Centraliza o container no viewport */
+    gap: 1.5rem; /* Separa visualmente header e perfis */
 }
 
 header {
-    /* Ajusta o espaçamento logo abaixo do título */
-    margin-bottom: 0.35rem; /* Espaçamento reduzido entre título e perfis */
+    /* Layout do cabeçalho com botão isolado no canto */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 4.5rem; /* Reserva espaço para o botão absoluto */
+    margin-bottom: 2rem;
+    padding-top: 0.5rem;
 }
 
-.theme-toggle {
-    margin-top: 1rem;
+.theme-toggle,
+#themeToggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 20;
+    margin: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -111,6 +124,12 @@ h1 {
     text-transform: uppercase; /* Texto em caixa alta */
     color: var(--text); /* Usa cor de texto definida */
     text-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); /* Sombra suave atrás do texto */
+}
+
+.profiles {
+    width: 100%;
+    display: grid;
+    justify-items: center;
 }
 
 .profiles ul,
@@ -196,6 +215,7 @@ h1 {
 @media (max-width: 640px) {
     main {
         /* Ajustes para telas pequenas */
+        align-content: start; /* Evita compressao vertical em telas pequenas */
         padding: 1.5rem 1rem; /* Reduce padding on small screens */
     }
 

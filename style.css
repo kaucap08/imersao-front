@@ -1,0 +1,227 @@
+:root {
+    /* Define variáveis de cor para o tema */
+    --bg: #050505; /* Cor de fundo escura */
+    --bg-gradient: radial-gradient(circle at top, rgba(229, 9, 20, 0.18), transparent 26%), linear-gradient(180deg, #050505 0%, #0a0a0a 100%); /* Gradiente do fundo */
+    --surface: rgba(255, 255, 255, 0.06); /* Cor translúcida suave */
+    --surface-strong: rgba(255, 255, 255, 0.1); /* Cor translúcida mais forte */
+    --text: #ffffff; /* Cor principal do texto */
+    --muted: rgba(255, 255, 255, 0.72); /* Texto menos destacado */
+    --accent: #e50914; /* Cor de destaque Netflix */
+}
+
+.light-mode {
+    --bg: #f7f7f7;
+    --bg-gradient: radial-gradient(circle at top, rgba(255, 255, 255, 0.85), transparent 26%), linear-gradient(180deg, #f7f7f7 0%, #e6e6e6 100%);
+    --surface: rgba(255, 255, 255, 0.9);
+    --surface-strong: rgba(255, 255, 255, 1);
+    --text: #111111;
+    --muted: rgba(0, 0, 0, 0.65);
+    --accent: #e50914;
+}
+
+* {
+    /* Aplica o box-sizing para todos os elementos */
+    box-sizing: border-box; /* Inclui padding e borda no tamanho total */
+}
+
+html, body {
+    /* Remove espaços padrões e garante altura mínima */
+    margin: 0; /* Remove margens padrão do navegador */
+    min-height: 100%; /* Garante pelo menos a altura da janela */
+}
+
+body {
+    /* Define estilo base da página */
+    font-family: 'Helvetica Neue', Arial, sans-serif; /* Fonte principal */
+    background: var(--bg-gradient); /* Fundo com gradiente */
+    color: var(--text); /* Cor do texto */
+    min-height: 100vh; /* Garante ocupação total da altura da tela */
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body::before {
+    /* Adiciona uma camada de brilho vermelho no fundo */
+    content: ''; /* Elemento vazio para efeito visual */
+    position: fixed; /* Fixa na tela, mesmo quando rola */
+    inset: 0; /* Estende em todos os cantos */
+    background: radial-gradient(circle at top center, rgba(229, 9, 20, 0.24), transparent 30%); /* Gradiente sutil */
+    pointer-events: none; /* Não interfere nos cliques */
+}
+
+main {
+    /* Configura o contêiner principal */
+    position: relative; /* Permite z-index funcionar */
+    z-index: 1; /* Garante que o conteúdo fique acima do fundo */
+    min-height: 100vh; /* Ocupa toda a altura visível */
+    display: grid; /* Usa grid para centralizar o conteúdo */
+    justify-items: center; /* Centraliza horizontalmente */
+    align-items: start; /* Alinha no topo do container */
+    padding: 1.5rem 1.5rem 2rem; /* Espaço interno ao redor */
+    text-align: center; /* Centraliza texto dentro */
+    width: min(100%, 1100px); /* Conteúdo não fica esticado em telas muito largas */
+    margin: 0 auto; /* Centraliza o container no viewport */
+}
+
+header {
+    /* Ajusta o espaçamento logo abaixo do título */
+    margin-bottom: 0.35rem; /* Espaçamento reduzido entre título e perfis */
+}
+
+.theme-toggle {
+    margin-top: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    padding: 0.95rem 1.15rem;
+    border-radius: 999px;
+    font-size: 1.15rem;
+    cursor: pointer;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(10px);
+    transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.16);
+    outline: none;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.light-mode .theme-toggle {
+    border-color: rgba(0, 0, 0, 0.18);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--text);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+}
+
+.light-mode body::before {
+    background: radial-gradient(circle at top center, rgba(229, 9, 20, 0.12), transparent 30%);
+}
+
+h1 {
+    /* Estiliza o título principal */
+    margin: 0; /* Remove margem padrão */
+    font-size: clamp(2.25rem, 5vw, 4.5rem); /* Ajusta tamanho responsivamente */
+    letter-spacing: 0.2em; /* Aumenta espaço entre letras */
+    text-transform: uppercase; /* Texto em caixa alta */
+    color: var(--text); /* Usa cor de texto definida */
+    text-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); /* Sombra suave atrás do texto */
+}
+
+.profiles ul,
+.profiles ol {
+    /* Estiliza a lista de perfis */
+    list-style: none; /* Remove marcadores de lista */
+    margin: 0; /* Remove margem padrão */
+    padding: 0; /* Remove padding padrão */
+    display: grid; /* Usa grid para responsividade fluida */
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem; /* Espaço entre perfis */
+    justify-items: center; /* Centraliza os itens horizontalmente */
+    justify-content: center; /* Centraliza o grid dentro do container */
+    width: min(100%, 920px); /* Máxima largura para o bloco de perfis */
+}
+
+.profiles > ul {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.profiles ol {
+    margin: 0 auto;
+}
+
+.profiles > ul > li {
+    /* Garante que a lista ordenada interna fique centralizada */
+    width: 100%;
+    display: grid;
+    justify-items: center;
+}
+
+.profile {
+    /* Estilo do item de perfil sem caixa externa */
+    width: min(100%, 240px); /* Deixa o item fluido, mas com limite máximo */
+    background: transparent; /* Remove fundo do card */
+    border: none; /* Remove borda do card */
+    border-radius: 0; /* Remove cantos arredondados */
+    padding: 0; /* Remove espaçamento interno */
+    transition: transform 0.25s ease; /* Anima a transformação */
+    cursor: pointer; /* Muda cursor para indicar clique */
+    display: grid; /* Usa grid para centralizar conteúdo */
+    place-items: center; /* Centraliza imagem e texto */
+    gap: 1rem; /* Espaço entre imagem e nome */
+}
+
+.profile:hover,
+.profile:focus-within {
+    /* Animação de hover/focus do perfil */
+    transform: translateY(-6px); /* Levanta o item levemente */
+}
+
+.profile:hover img,
+.profile:focus-within img {
+    /* Estilo do avatar quando o perfil recebe foco ou hover */
+    border-color: var(--accent); /* Muda a borda para vermelho Netflix */
+}
+
+.profile img {
+    /* Estilo da imagem do perfil */
+    display: block; /* Remove espaço extra abaixo da imagem */
+    width: min(100%, 220px); /* Avatar dimensiona-se conforme a largura do card */
+    height: auto; /* Mantém proporção da imagem */
+    aspect-ratio: 1 / 1; /* Garante proporção quadrada */
+    margin: 0 auto; /* Centraliza horizontalmente */
+    border-radius: 1.25rem; /* Cantos arredondados do avatar */
+    object-fit: cover; /* Corta a imagem para preencher o quadro */
+    border: 3px solid rgba(255, 255, 255, 0.12); /* Borda suave ao redor da imagem */
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18); /* Sombra abaixo da imagem */
+}
+
+.profile span {
+    /* Estilo do nome do perfil */
+    display: block; /* Faz o texto ocupar linha inteira */
+    margin-top: 0.5rem; /* Espaço acima do nome */
+    font-size: 1rem; /* Tamanho da fonte do nome */
+    font-weight: 700; /* Negrito para o texto */
+    letter-spacing: 0.08em; /* Espaçamento entre letras */
+    color: var(--text); /* Cor do texto */
+}
+
+@media (max-width: 640px) {
+    main {
+        /* Ajustes para telas pequenas */
+        padding: 1.5rem 1rem; /* Reduce padding on small screens */
+    }
+
+    h1 {
+        /* Ajusta o tamanho do título em dispositivos menores */
+        font-size: clamp(2rem, 8vw, 3rem); /* Título menor em mobile */
+    }
+
+    .profiles ul,
+    .profiles ol {
+        /* Menos espaço entre perfis em telas pequenas */
+        gap: 0.9rem; /* Reduz gap para caber melhor */
+        grid-template-columns: repeat(2, minmax(140px, 1fr));
+        width: 100%;
+    }
+
+    .profile {
+        /* Ajusta o item do perfil para mobile */
+        width: 100%; /* Usa 100% do espaço da coluna */
+        padding: 1rem; /* Pequeno padding interno */
+    }
+
+    .profile img {
+        /* Diminui o avatar para telas pequenas */
+        width: 100%; /* Avatar ocupa largura total da coluna */
+        max-width: 170px;
+        height: auto; /* Mantém proporção corretamente */
+    }
+}
